@@ -64,6 +64,7 @@ hledger-flow init
 ```ansi
 Started a ledger in ~/finances
 Example account: import/gawie/mybank/checking
+Created AGENTS.md
 Created directives.journal
 Created prices/2026/EUR-USD.prices
 Created prices/2026/BTC-USD.prices
@@ -91,6 +92,7 @@ git status --short
 ```
 
 ```ansi
+␛[32mA␛[0m  AGENTS.md
 ␛[32mA␛[0m  directives.journal
 ␛[32mA␛[0m  import/_manual_/2026/post-import.journal
 ␛[32mA␛[0m  import/_manual_/2026/pre-import.journal
@@ -265,7 +267,7 @@ git status --short
       Docs: https://hledger-flow.github.io/go/input-files/
 
 ␛[1mEnvironment:␛[0m
-  hledger-flow  0.21.0 (1daed0a), ghc 9.10, darwin aarch64
+  hledger-flow  0.21.0 (cadcca0), ghc 9.10, darwin aarch64
   hledger       ~/bin/hledger  (1.99.6-gc3a608c2b-20261101)   --hledger-path
   hledger.conf  none                                          --hledger-conf
   Cores         18, using 18
@@ -334,7 +336,7 @@ hledger-flow status
       Docs: https://hledger-flow.github.io/go/rules-files/
 
 ␛[1mEnvironment:␛[0m
-  hledger-flow  0.21.0 (1daed0a), ghc 9.10, darwin aarch64
+  hledger-flow  0.21.0 (cadcca0), ghc 9.10, darwin aarch64
   hledger       ~/bin/hledger  (1.99.6-gc3a608c2b-20261101)   --hledger-path
   hledger.conf  none                                          --hledger-conf
   Cores         18, using 18

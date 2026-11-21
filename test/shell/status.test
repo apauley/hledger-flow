@@ -97,12 +97,15 @@ test "$(find blocked -mindepth 1)" = blocked/prices
 mkdir -p nested/ledger
 cd nested/ledger
 printf '; keep this file\n' > directives.journal
+printf 'Local ledger conventions\n' > AGENTS.md
 hledger-flow init --dry-run > ../../existing
 tr -d '\r' < ../../existing | grep -Fxq 'Would keep existing directives.journal'
-test "$(find . -mindepth 1)" = ./directives.journal
+tr -d '\r' < ../../existing | grep -Fxq 'Would keep existing AGENTS.md'
+test "$(find . -mindepth 1 | wc -l)" -eq 2
 grep -Fxq '; keep this file' directives.journal
 printf '; A separate ledger\n' > ../../other.journal
 LEDGER_FILE=../../other.journal hledger-flow init > ../../created
+test "$(cat AGENTS.md)" = 'Local ledger conventions'
 sed -n -e 's/^Would create /Created /p' -e 's/^Would keep existing /Kept existing /p' ../../existing > ../../expected
 grep -E '^(Created |Kept existing )' ../../created > ../../reported
 cmp ../../expected ../../reported
@@ -120,6 +123,10 @@ $ sh -eu
 <
 cd "$(mktemp -d "${TMPDIR:-/tmp}/hledger-flow.XXXXXXXX")"
 hledger-flow init > ../out.$$
+grep -Fq 'Created AGENTS.md' ../out.$$
+test "$(ls ./*.md)" = ./AGENTS.md
+grep -Fq 'hledger-flow status --json' AGENTS.md
+grep -Fq 'hledger -f all-years.journal check' AGENTS.md
 grep -q '^Started a ledger in' ../out.$$
 grep -q 'Next: Import 1 new or changed statement' ../out.$$
 rm ../out.$$

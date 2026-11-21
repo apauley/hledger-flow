@@ -21,6 +21,12 @@ the preview command under **Next**. Set `NO_COLOR=1` for plain text.
 `hledger-flow init` starts a ledger with a working example statement and
 rules, plus starter journals for [manual entries](/reference/manual-journals/),
 [opening and closing balances](/reference/balances/), directives and prices.
+It also creates `AGENTS.md` in the ledger root with guidance on where to edit
+transactions, how to rebuild reports and how to check the ledger with hledger.
+The guide explains when plain [CSV rules](/reference/rules-files/) suffice,
+when a script hook is needed and how to speed up repeat imports with
+[`--incremental`](/reference/incremental-import/).
+You can adapt it to your ledger. Init keeps an existing `AGENTS.md`.
 To preview the files in a new ledger, run `hledger-flow init --dry-run` in the
 current folder or pass a destination, such as `hledger-flow init --dry-run ~/finances`.
 The preview lists each starter file it would create or keep. Run the same command

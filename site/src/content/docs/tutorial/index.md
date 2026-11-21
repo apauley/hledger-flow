@@ -61,7 +61,7 @@ The output below each command came from running it with these versions:
 
 ```text
 $ hledger-flow --version
-hledger-flow 0.21.0 darwin aarch64 ghc 9.10 1daed0a1dceda29f33c22ea515558d6ef944207d
+hledger-flow 0.21.0 darwin aarch64 ghc 9.10 cadcca023602588ba554261c275d4768cca6913c
 $ hledger --version
 hledger 1.99.6-gc3a608c2b-20261101, mac-aarch64
 ```
